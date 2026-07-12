@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-sapphire: #082567;
+  --color-sapphire-deep: #041130;
+  --color-glaucous-blue: #6082B6;
+  --color-glaucous-light: #A9BEDD;
+  --color-solar-flare: #FFF785;
+  --color-canvas: #FFFEF6;
+}
+
+:root {
+  --background: #FFF795; 
+  /* #fff9a7 */
+  --foreground: #041130;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
