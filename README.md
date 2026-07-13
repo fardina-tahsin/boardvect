@@ -10,9 +10,21 @@ Kanban task management + image annotation - a 2-in-1 full-stack web app built wi
 
 ## Tech Stack
 
-**Frontend:** Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4, Zustand, @hello-pangea/dnd, Lucide React
+**Frontend**
+- Next.js 16 (App Router)
+- React 19
+- TypeScript 5
+- Tailwind CSS v4
+- Zustand
+- @hello-pangea/dnd
+- Lucide React
 
-**Backend:** Django 6.0, Django REST Framework, djangorestframework-simplejwt, SQLite, Pillow
+**Backend**
+- Django 6.0
+- Django REST Framework
+- djangorestframework-simplejwt
+- SQLite
+- Pillow
 
 ## Quick Start
 
@@ -38,12 +50,8 @@ python manage.py runserver
 
 ```bash
 cd frontend
+echo NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 > .env.local
 npm install
-
-# Create .env.local:
-# macOS/Linux:  echo "NEXT_PUBLIC_API_URL=http://127.0.0.1:8000" > .env.local
-# Windows (cmd): echo NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 > .env.local
-
 npm run dev
 ```
 
@@ -70,4 +78,38 @@ The app will be available at `http://localhost:3000/`. The root route shows the 
 | DELETE | `/api/annotations/images/<id>/` | Delete image |
 | POST | `/api/annotations/images/<id>/polygons/` | Save polygon |
 | DELETE | `/api/annotations/polygons/<id>/` | Delete polygon |
+
+## Deployment
+
+### Frontend (Vercel)
+
+1. Push the repository to GitHub
+2. Go to [vercel.com](https://vercel.com) and import the `frontend/` directory
+3. Set the environment variable in Vercel dashboard:
+   - `NEXT_PUBLIC_API_URL` = `https://your-backend-domain.com`
+4. Deploy — Vercel automatically detects Next.js and runs `npm run build`
+
+### Backend (PythonAnywhere)
+
+1. Upload the `backend/` folder via GitHub clone or direct upload
+2. Set up a virtual environment and install dependencies:
+   ```
+   python -m venv myvenv
+   source myvenv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. Create or edit `.env` with production values:
+   ```
+   DEBUG=False
+   SECRET_KEY=<your-production-key>
+   ALLOWED_HOSTS=your-domain.pythonanywhere.com
+   CORS_ALLOWED_ORIGINS=https://your-frontend-domain.com
+   ```
+4. Run migrations and seed sample images:
+   ```
+   python manage.py migrate
+   python manage.py seed_images
+   ```
+5. Configure the WSGI file in PythonAnywhere's Web tab to point to `config.wsgi.application`
+6. Reload the web app
 
