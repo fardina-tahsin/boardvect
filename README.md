@@ -26,6 +26,11 @@ Kanban task management + image annotation - a 2-in-1 full-stack web app built wi
 - SQLite
 - Pillow
 
+## Login
+
+- Email: admin123@gmail.com
+- Password: LetMeIn4
+
 ## Quick Start
 
 ### Backend
